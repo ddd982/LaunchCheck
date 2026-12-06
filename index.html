@@ -420,6 +420,11 @@ function check(silent) {
   if (!pro && !silent) { used++; save(); ui(); }
   $("msg").textContent = "";
   render(r, x);
+  if (!silent) {
+    const rr = $("result").getBoundingClientRect();
+    if (rr.top > innerHeight - 160 || rr.bottom < 80) $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+    const g = $("go"); g.textContent = "Scored ✓"; clearTimeout(g._t); g._t = setTimeout(() => { g.textContent = "Check my launch"; }, 1400);
+  }
   $("wg").value = Math.min(6, Math.max(2, Math.log10(x.goal))); $("wd").value = x.dur; whatIf(); sweet();
 }
 let liveT = null;
